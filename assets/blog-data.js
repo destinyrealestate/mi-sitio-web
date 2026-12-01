@@ -1,5 +1,5 @@
 /* ============================================================
-   DESTINY — datos del blog (93 artículos)
+   DESTINY — datos del blog (114 artículos)
    ============================================================ */
 window.DESTINY_BLOG = (function () {
   "use strict";
@@ -10,6 +10,21 @@ window.DESTINY_BLOG = (function () {
   //     Los que no lo llevan se leen con Articulo.html, que necesita su archivo
   //     en articles/<slug>.html; sin ese archivo la página dice "se está preparando".
   const ROWS = [
+    ["Cómo mandar tu dinero de México a Miami para tu preventa", "enviar-dinero-mexico-miami-preventa", 2026, "4 dic 2026", 11, 4, 1],
+    ["Delano Residences Miami: plan 10/10/10/10/60, el 60% se paga hasta la entrega", "delano-residences-miami-plan-de-pagos", 2026, "2 dic 2026", 11, 2, 1],
+    ["Miami cierra 2026 con más ventas: lo que las cifras no cuentan de la preventa", "inversion-miami-2026-cifras-preventa", 2026, "30 nov 2026", 10, 30, 1],
+    ["Florida no cobra impuesto estatal sobre el ingreso: qué significa si compras desde México", "florida-sin-impuesto-estatal-ingreso-comprador-mexicano", 2026, "27 nov 2026", 10, 27, 1],
+    ["One Twenty Brickell Signature: oficina privada con escritura aparte", "one-twenty-brickell-signature-analisis", 2026, "25 nov 2026", 10, 25, 1],
+    ["La ola de dinero tech llega a Florida en 2027: cómo invertir en Miami antes", "dinero-tech-florida-2027-invertir-en-miami", 2026, "23 nov 2026", 10, 23, 1],
+    ["¿A tu nombre o a nombre de una empresa? Cómo comprar en Miami desde México", "comprar-miami-persona-fisica-o-llc", 2026, "20 nov 2026", 10, 20, 1],
+    ["619 Brickell by Nobu: el programa de bienestar de 25 millones de dólares", "619-brickell-nobu-bienestar", 2026, "18 nov 2026", 10, 18, 1],
+    ["Edificios con bienestar incluido: por qué valen más y se rentan mejor en Miami", "edificios-bienestar-miami-inversion", 2026, "16 nov 2026", 10, 16, 1],
+    ["Renta corta en Miami: dónde sí se permite y cómo lo dejamos por escrito", "renta-corta-miami-donde-se-permite", 2026, "13 nov 2026", 10, 13, 1],
+    ["Frida Kahlo Wynwood Residences: departamentos amueblados con renta corta permitida", "frida-kahlo-wynwood-renta-corta-analisis", 2026, "11 nov 2026", 10, 11, 1],
+    ["Wynwood: de barrio de murales a zona para invertir en Miami", "wynwood-zona-inversion-miami", 2026, "9 nov 2026", 10, 9, 1],
+    ["No necesitas todo el dinero hoy: así se paga un departamento en preventa en Miami", "calendario-pagos-preconstruccion-miami", 2026, "6 nov 2026", 10, 6, 1],
+    ["Beach House en SoLé Mia: qué hay alrededor y por qué North Miami", "beach-house-sole-mia-north-miami-zona", 2026, "4 nov 2026", 10, 4, 1],
+    ["Inversión en Miami desde México: el mexicano ya es el número 2 en obra nueva", "inversion-miami-desde-mexico-obra-nueva", 2026, "2 nov 2026", 10, 2, 1],
     ["¿Se puede apartar la tasa del crédito en preconstrucción? Cuánto dura y qué sí se adelanta", "apartar-tasa-credito-preconstruccion-miami", 2026, "30 oct 2026", 9, 30, 1],
     ["Beach House en SoLé Mia, North Miami: desde $855,000 frente a una laguna de 7 acres", "beach-house-turnberry-sole-mia-analisis", 2026, "28 oct 2026", 9, 28, 1],
     ["Tasas al 7.32%: por qué en preconstrucción el crédito se pide hasta la entrega", "tasas-hipotecarias-preconstruccion-miami-2026", 2026, "26 oct 2026", 9, 26, 1],
@@ -121,6 +136,21 @@ window.DESTINY_BLOG = (function () {
   // NO editar a mano el bloque de abajo: se reescribe completo. Si quieres
   // fijar la portada de un artículo, ponla en OVERRIDES dentro del script.
   const IMGS = { /* AUTO:INICIO */
+    "enviar-dinero-mexico-miami-preventa": "assets/img/hero-living.jpg",
+    "delano-residences-miami-plan-de-pagos": "assets/img/delano/rooftoppool.jpg",
+    "inversion-miami-2026-cifras-preventa": "assets/img/blog-skyline2.jpg",
+    "florida-sin-impuesto-estatal-ingreso-comprador-mexicano": "assets/img/blog-skyline2.jpg",
+    "one-twenty-brickell-signature-analisis": "assets/img/hero-bluehour.jpg",
+    "dinero-tech-florida-2027-invertir-en-miami": "assets/img/stregis-brickell/pool.jpg",
+    "comprar-miami-persona-fisica-o-llc": "assets/img/cipriani/pool.jpg",
+    "619-brickell-nobu-bienestar": "assets/img/nobu/hero.jpg",
+    "edificios-bienestar-miami-inversion": "assets/img/hero-pool.jpg",
+    "renta-corta-miami-donde-se-permite": "assets/img/hero-living.jpg",
+    "frida-kahlo-wynwood-renta-corta-analisis": "assets/img/frida/hero.jpg",
+    "wynwood-zona-inversion-miami": "assets/img/hero-dusk.jpg",
+    "calendario-pagos-preconstruccion-miami": "assets/img/hero-bahia.jpg",
+    "beach-house-sole-mia-north-miami-zona": "assets/img/hero-turquesa.jpg",
+    "inversion-miami-desde-mexico-obra-nueva": "assets/img/blog-skyline.jpg",
     "apartar-tasa-credito-preconstruccion-miami": "assets/img/blog-skyline2.jpg",
     "beach-house-turnberry-sole-mia-analisis": "https://blog.destiny.mx/wp-content/uploads/2026/10/beach-house-turnberry-sole-mia-analisis-800x560.jpg",
     "tasas-hipotecarias-preconstruccion-miami-2026": "assets/img/hero-living.jpg",

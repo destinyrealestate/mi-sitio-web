@@ -36,6 +36,24 @@ SIZES = ("destiny-card", "medium_large", "large")
 # que todavía nadie les asignó imagen destacada. En cuanto se les asigne una en
 # WP, basta con borrar su línea de aquí: el script la tomará del blog.
 OVERRIDES = {
+    # Semanas 45 a 49: sin imagen destacada en WordPress. Las cinco más recientes
+    # usan la misma foto que les pone la portada de blog.destiny.mx; las demás, el
+    # banco local. Al subir su portada real en WordPress, borrar su línea.
+    "enviar-dinero-mexico-miami-preventa":                     "assets/img/hero-living.jpg",
+    "delano-residences-miami-plan-de-pagos":                   "assets/img/delano/rooftoppool.jpg",
+    "inversion-miami-2026-cifras-preventa":                    "assets/img/blog-skyline2.jpg",
+    "florida-sin-impuesto-estatal-ingreso-comprador-mexicano": "assets/img/blog-skyline2.jpg",
+    "one-twenty-brickell-signature-analisis":                  "assets/img/hero-bluehour.jpg",
+    "dinero-tech-florida-2027-invertir-en-miami":              "assets/img/stregis-brickell/pool.jpg",
+    "comprar-miami-persona-fisica-o-llc":                      "assets/img/cipriani/pool.jpg",
+    "619-brickell-nobu-bienestar":                             "assets/img/nobu/hero.jpg",
+    "edificios-bienestar-miami-inversion":                     "assets/img/hero-pool.jpg",
+    "renta-corta-miami-donde-se-permite":                      "assets/img/hero-living.jpg",
+    "frida-kahlo-wynwood-renta-corta-analisis":                "assets/img/frida/hero.jpg",
+    "wynwood-zona-inversion-miami":                            "assets/img/hero-dusk.jpg",
+    "calendario-pagos-preconstruccion-miami":                  "assets/img/hero-bahia.jpg",
+    "beach-house-sole-mia-north-miami-zona":                   "assets/img/hero-turquesa.jpg",
+    "inversion-miami-desde-mexico-obra-nueva":                 "assets/img/blog-skyline.jpg",
     # No viven en WordPress (se leen con Articulo.html)
     "costos-de-cierre-preconstruccion-price-list": "assets/img/midtownpark/exterior.jpg",
     "frida-kahlo-wynwood-residences-analisis":     "assets/img/frida/hero.jpg",

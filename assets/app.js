@@ -83,18 +83,49 @@
   /* ---------- Avance del blog (5 análisis recientes) ---------- */
   const B = window.DESTINY_BLOG;
   if (B && $("#homeBlogMain")) {
-    const f = B.POSTS.slice(0, 5);
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     // La portada va de fondo, detrás del texto. El velo lo pone el CSS.
     // Siempre lazy: el blog está muy abajo y en eager le robaba ~480 KB al LCP.
-    const cover = (p, eager) =>
-      `<div class="fpost__img"><img src="${D.imgURL(p.img)}" alt="${p.title}"` +
+    const cover = p =>
+      `<div class="fpost__img"><img src="${esc(D.imgURL(p.img))}" alt="${esc(p.title)}"` +
       ` loading="lazy" decoding="async" referrerpolicy="no-referrer"` +
       ` onerror="this.parentNode.classList.add('noimg')"></div>`;
-    const m = f[0];
-    $("#homeBlogMain").innerHTML =
-      `<a class="fpost fpost__main" href="${m.url}">${cover(m, true)}<div><div class="fpost__k">Análisis destacado</div><h3>${m.title}</h3><div class="fpost__date">Oscar Chapa · ${m.date}</div></div></a>`;
-    $("#homeBlogSide").innerHTML = f.slice(1, 5).map(p =>
-      `<a class="fpost" href="${p.url}">${cover(p, false)}<div><div class="fpost__k">${p.year}</div><h3>${p.title}</h3><div class="fpost__date">${p.date}</div></div></a>`).join("");
+    const paint = f => {
+      const m = f[0];
+      $("#homeBlogMain").innerHTML =
+        `<a class="fpost fpost__main" href="${esc(m.url)}">${cover(m)}<div><div class="fpost__k">Análisis destacado</div><h3>${esc(m.title)}</h3><div class="fpost__date">Oscar Chapa · ${esc(m.date)}</div></div></a>`;
+      $("#homeBlogSide").innerHTML = f.slice(1, 5).map(p =>
+        `<a class="fpost" href="${esc(p.url)}">${cover(p)}<div><div class="fpost__k">${esc(p.year)}</div><h3>${esc(p.title)}</h3><div class="fpost__date">${esc(p.date)}</div></div></a>`).join("");
+    };
+    // 1) Respaldo: la lista fija de blog-data.js (se ve aunque el API falle).
+    const fixed = B.POSTS.slice(0, 5);
+    paint(fixed);
+
+    // 2) Lo más reciente del blog, directo del API de WordPress (sin cookies ni
+    //    parámetros extra). featured_media viene en 0: la portada sale de la
+    //    primera <img> del contenido; si no hay, la del mapa de blog-data.js o la
+    //    del card fijo en esa posición.
+    const MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+    const decode = s => new DOMParser().parseFromString(s || "", "text/html").documentElement.textContent.trim();
+    const bySlug = {};
+    B.POSTS.forEach(p => { bySlug[p.slug] = p.img; });
+    fetch("https://blog.destiny.mx/wp-json/wp/v2/posts?per_page=5&_fields=date,slug,link,title,content", { credentials: "omit" })
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(list => {
+        if (!Array.isArray(list) || list.length < 5) return;
+        paint(list.slice(0, 5).map((p, i) => {
+          const d = /^(\d{4})-(\d{2})-(\d{2})/.exec(p.date || "");
+          const first = /<img[^>]+src=["']([^"']+)["']/i.exec((p.content && p.content.rendered) || "");
+          return {
+            title: decode(p.title && p.title.rendered),
+            url: p.link,
+            year: d ? d[1] : "",
+            date: d ? `${+d[3]} ${MES[+d[2] - 1]} ${d[1]}` : "",
+            img: first ? decode(first[1]) : (bySlug[p.slug] || fixed[i].img)
+          };
+        }));
+      })
+      .catch(() => { /* se queda el respaldo fijo */ });
   }
 
   /* ---------- Shell (nav, drawer, scroll, reveal, form) ---------- */
